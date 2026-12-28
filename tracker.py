@@ -2,7 +2,7 @@
 # Write your program in this file. It's the one you turn in.
 # Work in order: Level 1 first, then 2, 3, 4, 5. Run "python check.py" any time.
 #
-# My plan:
+# My plan: Complete one level each day and at least two bonuses.
 #
 
 from datetime import date, timedelta
