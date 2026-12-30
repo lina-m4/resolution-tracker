@@ -48,8 +48,23 @@ def daily_streaks(checkins, resolution, today):
             run = 1
 
 # Finds current streak
+    t = date.fromisoformat(today)
+    current = 0
+    while True:
+        check_str = t.isoformat()
+        if check_str in days:
+            current = current + 1
+            t = t - timedelta(days=1)
+        else:
+            if current == 0:
+                t = date.fromisoformat(today) - timedelta(days=1)
+                if t.isoformat() in days:
+                    current = current + 1
+                    t = t - timedelta(days=1)
+                    continue
+            break
 
-    return (longest)
+    return (longest, current)
 
 
 # -------- Level 3 --------
