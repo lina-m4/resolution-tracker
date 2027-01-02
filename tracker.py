@@ -64,6 +64,18 @@ def daily_streaks(checkins, resolution, today):
 # -------- Level 3 --------
 # Same as Level 2, with one freeze per calendar month.
 def freeze_streaks(checkins, resolution, today):
+    days = []
+    for d, r in checkins:
+        if r == resolution:
+            if d not in days:
+                days.append(d)
+    if len(days) == 0:
+        return (0,0)
+    
+    days.sort()
+
+
+    
     return None
 
 
