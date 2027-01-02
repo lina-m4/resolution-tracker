@@ -92,7 +92,7 @@ def freeze_streaks(checkins, resolution, today):
             current += 1
 
             if current > longest:
-                longest = run
+                longest = current
 
         else:
             month = (start_day.year, start_day.month)
