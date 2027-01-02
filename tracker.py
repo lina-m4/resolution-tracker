@@ -73,10 +73,38 @@ def freeze_streaks(checkins, resolution, today):
         return (0,0)
     
     days.sort()
-
-
     
-    return None
+    longest = 0
+    current = 0
+    freeze_months = []
+
+    t = date.fromisoformat(today)
+
+    if today not in days:
+        t = t - timedelta(days=1)
+
+    start_day = date.fromisoformat(days[0])
+
+    while start_day <= t:
+        check_str = start_day.isoformat()
+
+        if check_str in days:
+            current += 1
+
+            if current > longest:
+                longest = run
+
+        else:
+            month = (start_day.year, start_day.month)
+
+            if month not in freeze_months:
+                freeze_months.append(month)
+            else:
+                current = 0
+
+        start_day += timedelta(days=1)
+
+    return (longest, current)
 
 
 # -------- Level 4 --------
